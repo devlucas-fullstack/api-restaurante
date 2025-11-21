@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { AppError } from "../utils/appError.js";
+import { ZodError } from "zod";
 
 export function errorHandler(
   error: Error,
@@ -13,6 +14,12 @@ export function errorHandler(
       status: "error",
       message: error.message,
     });
+  }
+
+  if (error instanceof ZodError) {
+    return res
+      .status(400)
+      .json({ message: "validation error", issues: error.format() });
   }
 
   // Erro inesperado (ex: bug no código)
