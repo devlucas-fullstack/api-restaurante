@@ -50,9 +50,37 @@ class ProductsController {
 
       const { name, price } = bodySchema.parse(req.body);
 
+      const products = await db<ProductsTable>("products").select().first();
+
+      if (!products) {
+        throw new AppError("product not found");
+      }
+
       await db<ProductsTable>("products")
         .update({ name, price, update_at: db.fn.now() })
         .where("id", id);
+
+      res.json();
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async remove(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = z
+        .string()
+        .transform((value) => Number(value))
+        .refine((value) => !isNaN(value))
+        .parse(req.params.id);
+
+      const products = await db<ProductsTable>("products").select().first();
+
+      if (!products) {
+        throw new AppError("product not found");
+      }
+
+      await db<ProductsTable>("products").delete().where({ id });
 
       res.json();
     } catch (error) {
