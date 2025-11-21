@@ -6,5 +6,6 @@ const productsController = new ProductsController();
 
 productRouter.get("/", productsController.index);
 productRouter.post("/", productsController.create);
+productRouter.put("/:id", productsController.update);
 
 export default productRouter;

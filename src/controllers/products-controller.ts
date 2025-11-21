@@ -34,6 +34,31 @@ class ProductsController {
       next(error);
     }
   }
+
+  async update(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = z
+        .string()
+        .transform((value) => Number(value))
+        .refine((value) => !isNaN(value))
+        .parse(req.params.id);
+
+      const bodySchema = z.object({
+        name: z.string().trim().min(2),
+        price: z.number().gt(0),
+      });
+
+      const { name, price } = bodySchema.parse(req.body);
+
+      await db<ProductsTable>("products")
+        .update({ name, price, update_at: db.fn.now() })
+        .where("id", id);
+
+      res.json();
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 export { ProductsController };
