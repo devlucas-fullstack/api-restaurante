@@ -8,7 +8,7 @@ class ProductsController {
     try {
       const { name } = req.query;
 
-      const products = await db<ProductsTable>("products")
+      const products = await db<ProductsRepository>("products")
         .select()
         .whereLike("name", `%${name ?? ""}%`);
 
@@ -27,7 +27,7 @@ class ProductsController {
 
       const { name, price } = bodySchema.parse(req.body);
 
-      await db<ProductsTable>("products").insert({ name, price });
+      await db<ProductsRepository>("products").insert({ name, price });
 
       res.status(201).json();
     } catch (error) {
@@ -50,7 +50,7 @@ class ProductsController {
 
       const { name, price } = bodySchema.parse(req.body);
 
-      const products = await db<ProductsTable>("products")
+      const products = await db<ProductsRepository>("products")
         .where({ id })
         .select()
         .first();
@@ -59,7 +59,7 @@ class ProductsController {
         throw new AppError("product not found");
       }
 
-      await db<ProductsTable>("products")
+      await db<ProductsRepository>("products")
         .update({ name, price, update_at: db.fn.now() })
         .where("id", id);
 
@@ -77,7 +77,7 @@ class ProductsController {
         .refine((value) => !isNaN(value))
         .parse(req.params.id);
 
-      const products = await db<ProductsTable>("products")
+      const products = await db<ProductsRepository>("products")
         .where({ id })
         .select()
         .first();
@@ -86,7 +86,7 @@ class ProductsController {
         throw new AppError("product not found");
       }
 
-      await db<ProductsTable>("products").delete().where({ id });
+      await db<ProductsRepository>("products").delete().where({ id });
 
       res.json();
     } catch (error) {

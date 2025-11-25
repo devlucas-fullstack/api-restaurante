@@ -1,4 +1,4 @@
-type ProductsTable = {
+type ProductsRepository = {
   id: number;
   name: string;
   price: number;
