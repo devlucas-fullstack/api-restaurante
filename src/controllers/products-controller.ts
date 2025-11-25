@@ -50,7 +50,10 @@ class ProductsController {
 
       const { name, price } = bodySchema.parse(req.body);
 
-      const products = await db<ProductsTable>("products").select().first();
+      const products = await db<ProductsTable>("products")
+        .where({ id })
+        .select()
+        .first();
 
       if (!products) {
         throw new AppError("product not found");
@@ -74,7 +77,10 @@ class ProductsController {
         .refine((value) => !isNaN(value))
         .parse(req.params.id);
 
-      const products = await db<ProductsTable>("products").select().first();
+      const products = await db<ProductsTable>("products")
+        .where({ id })
+        .select()
+        .first();
 
       if (!products) {
         throw new AppError("product not found");
