@@ -36,9 +36,41 @@ class TablesSessionsController {
     try {
       const sessions = await db<TablesSessionsRepository>("tables_sessions")
         .select()
-        .orderBy("opened_at");
+        .orderBy("closed_at");
 
       return res.json(sessions);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async update(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = z
+        .string()
+        .transform((value) => Number(value))
+        .refine((value) => !isNaN(value))
+        .parse(req.params.id);
+
+      const session = await db<TablesSessionsRepository>("tables_sessions")
+        .where({ id })
+        .first();
+
+      if (!session) {
+        throw new AppError("session table not found");
+      }
+
+      if (session.closed_at) {
+        throw new AppError("this table is already closed");
+      }
+
+      await db<TablesSessionsRepository>("tables_sessions")
+        .update({
+          closed_at: db.fn.now(),
+        })
+        .where({ id });
+
+      return res.json();
     } catch (error) {
       next(error);
     }

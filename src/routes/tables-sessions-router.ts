@@ -6,5 +6,6 @@ const tableSessionsController = new TablesSessionsController();
 
 tablesSessionsRouter.post("/", tableSessionsController.create);
 tablesSessionsRouter.get("/", tableSessionsController.index);
+tablesSessionsRouter.patch("/:id", tableSessionsController.update);
 
 export default tablesSessionsRouter;
