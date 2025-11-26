@@ -1,0 +1,9 @@
+import { Router } from "express";
+import { TablesSessionsController } from "../controllers/tables-sessions-controller.js";
+
+const tablesSessionsRouter = Router();
+const tableSessionsController = new TablesSessionsController();
+
+tablesSessionsRouter.post("/", tableSessionsController.create);
+
+export default tablesSessionsRouter;
