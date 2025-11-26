@@ -12,7 +12,7 @@ class ProductsController {
         .select()
         .whereLike("name", `%${name ?? ""}%`);
 
-      res.json(products);
+      return res.json(products);
     } catch (error) {
       next(error);
     }
@@ -29,7 +29,7 @@ class ProductsController {
 
       await db<ProductsRepository>("products").insert({ name, price });
 
-      res.status(201).json();
+      return res.status(201).json();
     } catch (error) {
       next(error);
     }
@@ -63,7 +63,7 @@ class ProductsController {
         .update({ name, price, update_at: db.fn.now() })
         .where("id", id);
 
-      res.json();
+      return res.json();
     } catch (error) {
       next(error);
     }
@@ -88,7 +88,7 @@ class ProductsController {
 
       await db<ProductsRepository>("products").delete().where({ id });
 
-      res.json();
+      return res.json();
     } catch (error) {
       next(error);
     }

@@ -4,6 +4,12 @@ export default {
     filename: "./src/database/database.db",
   },
   useNullAsDefault: true,
+  pool: {
+    afterCreate: (connection: any, done: any) => {
+      connection.run("PRAGMA foreign_keys = ON");
+      done();
+    },
+  },
   migrations: {
     extensions: "ts",
     directory: "./src/database/migrations",
