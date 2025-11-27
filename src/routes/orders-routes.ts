@@ -5,6 +5,6 @@ const ordersRoute = Router();
 const ordersController = new OrdersController();
 
 ordersRoute.post("/", ordersController.create);
-ordersRoute.get("/table-session/:id", ordersController.index);
+ordersRoute.get("/table-session/:table_session_id", ordersController.index);
 
 export default ordersRoute;

@@ -49,7 +49,25 @@ class OrdersController {
 
   async index(req: Request, res: Response, next: NextFunction) {
     try {
-      return res.json();
+      const { table_session_id } = req.params;
+
+      const orders = await db("orders")
+        .select(
+          "orders.id",
+          "orders.table_session_id",
+          "orders.product_id",
+          "products.name",
+          "orders.quantity",
+          "orders.price",
+          db.raw("(orders.price * orders.quantity) AS total"),
+          "orders.created_at",
+          "orders.updated_at"
+        )
+        .join("products", "products.id", "orders.product_id")
+        .where({ table_session_id })
+        .orderBy("orders.created_at", "desc");
+
+      return res.json(orders);
     } catch (error) {
       next(error);
     }
